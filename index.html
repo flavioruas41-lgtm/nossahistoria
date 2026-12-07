@@ -29,16 +29,17 @@ body{background:#eaf1f7;min-height:100vh;padding:28px 0 100px}
 .section.book-page{max-width:920px;min-height:calc(100svh - 130px);margin:0 auto 24px;padding:76px clamp(22px,6vw,72px);background:#fff;border:1px solid #dce7f0;border-radius:28px;box-shadow:0 25px 80px #294e6c12}
 .section.book-page.active{animation:pageIn .42s ease both}
 @keyframes pageIn{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:none}}
+.music-toggle{position:fixed;right:20px;bottom:22px;z-index:41;width:46px;height:46px;border:1px solid #d8e5f0;border-radius:50%;background:#ffffffed;color:#426d94;box-shadow:0 8px 28px #24445f20;cursor:pointer;font-size:17px}.music-toggle.playing{background:#426d94;color:white}
 .book-controls{position:fixed;z-index:40;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:9px 12px;background:#ffffffed;border:1px solid #d8e5f0;border-radius:999px;box-shadow:0 10px 35px #24445f20;backdrop-filter:blur(14px)}
 .book-controls button{border:0;background:#edf4fa;color:#426d94;border-radius:999px;padding:11px 16px;font-size:12px;cursor:pointer;white-space:nowrap}
 .book-controls button:disabled{opacity:.35;cursor:not-allowed}
 .book-controls span{min-width:74px;text-align:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#71869b}
 #progress{position:fixed;z-index:45}
 .scroll-note{display:none}
-@media(max-width:640px){body{padding:10px 0 88px}.hero{min-height:calc(100svh - 108px);border-radius:20px;margin:0 10px}.section.book-page{min-height:calc(100svh - 108px);padding:64px 19px;margin:0 10px;border-radius:20px}.book-controls{bottom:10px;gap:7px;padding:7px}.book-controls button{padding:10px 12px;font-size:11px}.book-controls span{min-width:56px;font-size:9px}.hero:after{width:300px;height:300px}}
+@media(max-width:640px){.music-toggle{right:12px;bottom:76px}body{padding:10px 0 88px}.hero{min-height:calc(100svh - 108px);border-radius:20px;margin:0 10px}.section.book-page{min-height:calc(100svh - 108px);padding:64px 19px;margin:0 10px;border-radius:20px}.book-controls{bottom:10px;gap:7px;padding:7px}.book-controls button{padding:10px 12px;font-size:11px}.book-controls span{min-width:56px;font-size:9px}.hero:after{width:300px;height:300px}}
 @media(prefers-reduced-motion:reduce){.book-page.active{animation:none}}
 </style></head>
-<body class="grain"><div class="progress" id="progress"></div>
+<body class="grain"><div class="progress" id="progress"></div><audio id="backgroundMusic" src="musica.m4a" preload="none" loop></audio><button class="music-toggle" id="musicToggle" type="button" onclick="toggleMusic()" aria-label="Tocar música" title="Tocar música">♫</button>
 <header class="hero book-page active" id="inicio"><div class="hero-inner">
 <svg class="lily" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 53c-2-10-1-18 2-26M34 35c-9-8-18-7-21-2 5 8 13 10 21 2ZM34 29c-2-12 3-21 9-23 5 8 2 17-9 23ZM33 37c8-8 17-9 22-4-4 9-13 11-22 4ZM31 27C22 18 21 9 26 4c8 5 10 13 5 23Z"/><path d="M15 55c8-5 17-5 26 0"/></svg>
 <div class="eyebrow">Uma história que começou em 2024</div><h1>Para o meu<br><em>Golfinho.</em></h1><p>Eu poderia tentar explicar tudo em poucas palavras. Mas algumas histórias merecem ser lembradas com calma, desde o começo.</p><button class="primary" onclick="openBook()">Abrir o livro <span aria-hidden="true">↗</span></button></div><div class="scroll-note">Uma história para folhear com calma</div></header>
@@ -107,7 +108,10 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 const bookPages=[...document.querySelectorAll('.book-page')];let currentPage=0;
 function renderPage(){bookPages.forEach((page,i)=>{page.classList.toggle('active',i===currentPage);page.classList.remove('visible')});document.getElementById('prevPage').disabled=currentPage===0;document.getElementById('nextPage').disabled=currentPage===bookPages.length-1;document.getElementById('pageCount').textContent=currentPage===0?'Capa':('Página '+currentPage+' de '+(bookPages.length-1));document.getElementById('progress').style.width=(currentPage/(bookPages.length-1)*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
 function changePage(direction){currentPage=Math.max(0,Math.min(bookPages.length-1,currentPage+direction));renderPage();}
-function openBook(){if(currentPage===0)changePage(1);}
+function openBook(){if(currentPage===0)changePage(1);const audio=document.getElementById('backgroundMusic');if(audio.paused)audio.play().then(()=>setMusicState(true)).catch(()=>showToast('Toque no botão ♫ para iniciar a música.'));}
+function setMusicState(playing){const button=document.getElementById('musicToggle');button.classList.toggle('playing',playing);button.setAttribute('aria-label',playing?'Pausar música':'Tocar música');button.title=playing?'Pausar música':'Tocar música';}
+function toggleMusic(){const audio=document.getElementById('backgroundMusic');if(audio.paused){audio.play().then(()=>setMusicState(true)).catch(()=>showToast('Não foi possível iniciar o áudio.'));}else{audio.pause();setMusicState(false);}}
+document.getElementById('backgroundMusic').addEventListener('ended',()=>setMusicState(false));
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')changePage(1);if(e.key==='ArrowLeft')changePage(-1)});
 renderPage();
 
