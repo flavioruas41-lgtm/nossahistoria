@@ -74,7 +74,14 @@ body{background:radial-gradient(ellipse at 12% 18%,#f7fbff 0,transparent 36%),ra
 @media(max-width:640px){.hero-inner:before{left:-22px;top:-36px}.hero-inner:after{right:-18px;bottom:-34px}.section.book-page:after{width:85px;height:85px;right:-30px;top:-30px}}
 @media(prefers-reduced-motion:reduce){.hero-inner:before,.hero-inner:after{animation:none}}
 
-</style></head>
+
+.moments-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.moments-grid .detail-card{min-height:190px;background:linear-gradient(145deg,#fff,#f8fbfe);border-color:#e2ecf4}
+.moments-grid .detail-icon{font-family:'Playfair Display',serif;font-size:19px;background:#edf5fb;color:#7297b9}
+.moments-grid .detail-card strong{font-size:23px}
+.moments-footnote{text-align:center;margin:28px auto 0;color:#91a9bf;font:italic 15px 'Playfair Display',serif}
+@media(max-width:640px){.moments-grid{grid-template-columns:1fr}.moments-grid .detail-card{min-height:0}}
+\n</style></head>
 <body class="grain"><div class="progress" id="progress"></div><audio id="backgroundMusic" src="musica.m4a" preload="none" loop></audio><button class="music-toggle" id="musicToggle" type="button" onclick="toggleMusic()" aria-label="Tocar música" title="Tocar música">♫</button>
 <header class="hero book-page active" id="inicio"><div class="hero-inner">
 <svg class="lily" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 53c-2-10-1-18 2-26M34 35c-9-8-18-7-21-2 5 8 13 10 21 2ZM34 29c-2-12 3-21 9-23 5 8 2 17-9 23ZM33 37c8-8 17-9 22-4-4 9-13 11-22 4ZM31 27C22 18 21 9 26 4c8 5 10 13 5 23Z"/><path d="M15 55c8-5 17-5 26 0"/></svg>
@@ -94,7 +101,17 @@ body{background:radial-gradient(ellipse at 12% 18%,#f7fbff 0,transparent 36%),ra
   </button>
   <div class="book-copy"><div class="kicker">Uma pequena coincidência</div><h3>O livro foi o nosso primeiro assunto.</h3><p>A gente começou a conversar pelo Instagram por causa de um livro. Eu nem lembro mais qual era, mas lembro que foi assim que nossas conversas começaram.</p><div class="book-open" id="bookOpen">Não lembro o nome do livro, mas ele acabou tendo um papel importante: foi o motivo da nossa primeira conversa pelo Instagram. <br><br><strong>E eu gosto muito de pensar que tudo começou assim, de um jeito tão simples.</strong></div></div>
 </div></section>
-<section class="section fade book-page" id="fotos"><div class="section-head"><div class="kicker">Pequenos pedaços de nós</div><h2>Algumas lembranças em fotos.</h2><p>Separei algumas fotos nossas para deixar aqui. Tem lembranças que merecem ficar guardadas — e essas são algumas delas. Toque em uma foto para ampliar.</p></div>
+
+<section class="section fade book-page" id="momentos"><div class="section-head"><div class="kicker">Capítulo especial · só nosso</div><h2>Coisas que são a nossa cara.</h2><p>Tem lembrança que vira história por causa de um apelido, de uma risada ou de um detalhe que talvez mais ninguém entenda. Essas aqui são algumas das minhas favoritas.</p></div>
+<div class="details-grid moments-grid">
+<button class="detail-card" type="button" onclick="toggleDetail(this)"><span class="detail-icon">☁</span><strong>Fumacinha</strong><span class="detail-hint">Tem uma história por trás...</span><span class="detail-answer">Teve aquele dia em que fui te ver e estava cheirando a fumaça. Você percebeu e me deu o apelido de Fumacinha. Até hoje acho engraçado como uma situação dessas virou uma lembrança nossa.</span></button>
+<button class="detail-card" type="button" onclick="toggleDetail(this)"><span class="detail-icon">♡</span><strong>Corridinha</strong><span class="detail-hint">E eu também inventei um apelido</span><span class="detail-answer">Naquele dia em que te segurei e você tentou sair correndo, nasceu o seu apelido: Corridinha. No fim, cada um ficou com um apelido que tem uma história que só a gente sabe.</span></button>
+<button class="detail-card" type="button" onclick="toggleDetail(this)"><span class="detail-icon">✿</span><strong>Nossas idas ao parque</strong><span class="detail-hint">Toque para abrir a lembrança</span><span class="detail-answer">As nossas idas ao parque também ganharam um espacinho aqui. Mais um daqueles programas que agora fazem parte da nossa história.</span></button>
+<button class="detail-card" type="button" onclick="toggleDetail(this)"><span class="detail-icon">⌂</span><strong>Os shoppings</strong><span class="detail-hint">Toque para abrir a lembrança</span><span class="detail-answer">Nossas idas aos shoppings, os passeios e o tempo que a gente passou junto. São momentos que merecem ficar guardados, mesmo sem precisar de uma ocasião especial.</span></button>
+<button class="detail-card" type="button" onclick="toggleDetail(this)"><span class="detail-icon">▻</span><strong>Nossos filmes</strong><span class="detail-hint">Um deles tem lugar especial</span><span class="detail-answer">A gente já assistiu a vários filmes, mas <em>Como Se Fosse a Primeira Vez</em> merece um destaque especial. É um daqueles títulos que agora também me fazem lembrar de nós.</span></button>
+<button class="detail-card" type="button" onclick="toggleDetail(this)"><span class="detail-icon">♡</span><strong>O dia dos monstrinhos de Fini</strong><span class="detail-hint">Essa é muito específica nossa</span><span class="detail-answer">E como esquecer o dia dos monstrinhos de Fini? Talvez pareça uma lembrança aleatória para qualquer outra pessoa, mas é justamente esse tipo de detalhe que deixa a nossa história com a nossa cara.</span></button>
+</div><p class="moments-footnote">Fumacinha & Corridinha: dois apelidos, uma coleção de lembranças. ✿</p></section>
+\n<section class="section fade book-page" id="fotos"><div class="section-head"><div class="kicker">Pequenos pedaços de nós</div><h2>Algumas lembranças em fotos.</h2><p>Separei algumas fotos nossas para deixar aqui. Tem lembranças que merecem ficar guardadas — e essas são algumas delas. Toque em uma foto para ampliar.</p></div>
 <div class="gallery-grid"><button class="photo photo-filled" type="button" onclick="openPhoto('fotos/foto-01.jpg')" aria-label="Ampliar fotografia 1">
 <img src="fotos/foto-01.jpg" alt="Um pedacinho da nossa história" loading="lazy"><span class="photo-caption">Um pedacinho da nossa história<small>Toque para ampliar</small></span></button>
 <button class="photo photo-filled" type="button" onclick="openPhoto('fotos/foto-02.jpg')" aria-label="Ampliar fotografia 2">
