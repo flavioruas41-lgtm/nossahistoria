@@ -90,8 +90,27 @@ body{background:radial-gradient(ellipse at 12% 18%,#f7fbff 0,transparent 36%),ra
 .letter-ending{max-width:620px;margin:32px auto 0;padding-top:24px;border-top:1px solid #e5edf4;color:#345d80;font:600 clamp(17px,3vw,23px)/1.65 'Playfair Display',serif;overflow-wrap:anywhere}
 .letter-ending span{display:block;margin-top:8px;font-family:'DM Sans',sans-serif;font-size:20px;letter-spacing:2px}
 @media(max-width:640px){.letter-text p{font-size:13px;line-height:1.9}.letter-ending{font-size:18px}}
-\n</style></head>
-<body class="grain"><div class="progress" id="progress"></div><audio id="backgroundMusic" src="musica.m4a" preload="none" loop></audio><button class="music-toggle" id="musicToggle" type="button" onclick="toggleMusic()" aria-label="Tocar música" title="Tocar música">♫</button>
+\n
+/* Chuva de lírios: delicada, romântica e sempre ao fundo */
+.lily-rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:35}
+.falling-lily{position:absolute;top:-100px;width:clamp(25px,4vw,43px);height:clamp(25px,4vw,43px);opacity:0;filter:drop-shadow(0 3px 5px #6688a522);animation:lilyFall var(--duration) linear var(--delay) infinite}
+.falling-lily svg{width:100%;height:100%;overflow:visible;animation:lilySway 3.8s ease-in-out infinite}
+.falling-lily path{fill:#fffafd;fill-opacity:.82;stroke:#a9bfd4;stroke-width:1.05;stroke-linejoin:round}
+.falling-lily .lily-center{fill:#d8b8a9;stroke:#caa99b;stroke-width:.6}
+.falling-lily .lily-stamen{stroke:#c49d83;stroke-width:1;stroke-linecap:round}
+@keyframes lilyFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:.82}88%{opacity:.72}100%{transform:translate3d(var(--drift),112vh,0) rotate(var(--spin));opacity:0}}
+@keyframes lilySway{0%,100%{transform:rotate(-13deg) scale(.96)}50%{transform:rotate(14deg) scale(1.04)}}
+.hero-inner .lily{filter:drop-shadow(0 5px 8px #789fc433);animation:heroLily 4s ease-in-out infinite}
+@keyframes heroLily{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.section-head h2{ text-shadow:0 3px 18px #789fc41c}
+.note{overflow:hidden}
+.note:before{border-color:#e8f0f7}
+.letter-note>svg{animation:heartGlow 2.8s ease-in-out infinite}
+@keyframes heartGlow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #d6a9b8)}50%{transform:scale(1.13);filter:drop-shadow(0 0 7px #d6a9b8aa)}}
+@media(prefers-reduced-motion:reduce){.falling-lily,.falling-lily svg,.hero-inner .lily,.letter-note>svg{animation:none!important}.lily-rain{display:none}}
+
+</style></head>
+<body class="grain"><div class="lily-rain" id="lilyRain" aria-hidden="true"></div><div class="progress" id="progress"></div><audio id="backgroundMusic" src="musica.m4a" preload="none" loop></audio><button class="music-toggle" id="musicToggle" type="button" onclick="toggleMusic()" aria-label="Tocar música" title="Tocar música">♫</button>
 <header class="hero book-page active" id="inicio"><div class="hero-inner">
 <svg class="lily" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 53c-2-10-1-18 2-26M34 35c-9-8-18-7-21-2 5 8 13 10 21 2ZM34 29c-2-12 3-21 9-23 5 8 2 17-9 23ZM33 37c8-8 17-9 22-4-4 9-13 11-22 4ZM31 27C22 18 21 9 26 4c8 5 10 13 5 23Z"/><path d="M15 55c8-5 17-5 26 0"/></svg>
 <div class="eyebrow">Uma história que começou em 2024</div><h1>Para o meu<br><em>Golfinho.</em></h1><div class="cover-note">✿ feito com carinho, especialmente para você ✿</div><p>Queria te contar um pouquinho da nossa história. Desde o comecinho, com as coisas que talvez você também lembre e outras que eu guardo com carinho.</p><button class="primary" onclick="openBook()">Abrir o livro <span aria-hidden="true">↗</span></button></div><div class="scroll-note">Feito pensando em você</div></header>
@@ -177,5 +196,22 @@ function toggleMusic(){const audio=document.getElementById('backgroundMusic');if
 document.getElementById('backgroundMusic').addEventListener('ended',()=>setMusicState(false));
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')changePage(1);if(e.key==='ArrowLeft')changePage(-1)});
 renderPage();
+
+/* Lírios flutuando pela página */
+(function createLilyRain(){
+ const layer=document.getElementById('lilyRain');
+ if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const flower='<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><g transform="translate(24 24)"><path d="M0 2C-8-4-12-14-6-20C-1-18 2-10 0 2Z"/><path d="M0 2C4-8 12-13 18-8C17-2 9 3 0 2Z"/><path d="M0 2C11 3 17 10 12 17C5 16 0 9 0 2Z"/><path d="M0 2C2 12-3 20-11 17C-14 10-8 3 0 2Z"/><path d="M0 2C-10 6-19 2-18-6C-11-11-3-5 0 2Z"/><circle class="lily-center" cx="0" cy="1" r="2.3"/><path class="lily-stamen" d="M-1 0l-5-5m5 5 5-6m-5 6 1 7"/><circle class="lily-center" cx="-6" cy="-5" r="1"/><circle class="lily-center" cx="4" cy="-6" r="1"/><circle class="lily-center" cx="1" cy="7" r="1"/></g></svg>';
+ for(let i=0;i<13;i++){
+  const item=document.createElement('span');item.className='falling-lily';item.innerHTML=flower;
+  item.style.left=(Math.random()*100)+'%';
+  item.style.setProperty('--duration',(13+Math.random()*13)+'s');
+  item.style.setProperty('--delay',(-Math.random()*25)+'s');
+  item.style.setProperty('--drift',((Math.random()-.5)*170)+'px');
+  item.style.setProperty('--spin',((Math.random()-.5)*260)+'deg');
+  item.style.transform='scale('+(0.7+Math.random()*.65)+')';
+  layer.appendChild(item);
+ }
+})();
 
 </script></body></html>
