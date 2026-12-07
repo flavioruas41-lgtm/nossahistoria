@@ -109,6 +109,10 @@ body{background:radial-gradient(ellipse at 12% 18%,#f7fbff 0,transparent 36%),ra
 @keyframes heartGlow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #d6a9b8)}50%{transform:scale(1.13);filter:drop-shadow(0 0 7px #d6a9b8aa)}}
 @media(prefers-reduced-motion:reduce){.falling-lily,.falling-lily svg,.hero-inner .lily,.letter-note>svg{animation:none!important}.lily-rain{display:none}}
 
+
+/* Navegação confortável com controle remoto/teclado */
+button:focus-visible,a:focus-visible{outline:3px solid #6f9bc2;outline-offset:5px;box-shadow:0 0 0 7px #8fb4d333;}
+.book-controls button:focus-visible,.music-toggle:focus-visible{outline-color:#315777;}
 </style></head>
 <body class="grain"><div class="lily-rain" id="lilyRain" aria-hidden="true"></div><div class="progress" id="progress"></div><audio id="backgroundMusic" src="musica.m4a" preload="none" loop></audio><button class="music-toggle" id="musicToggle" type="button" onclick="toggleMusic()" aria-label="Tocar música" title="Tocar música">♫</button>
 <header class="hero book-page active" id="inicio"><div class="hero-inner">
@@ -178,7 +182,14 @@ body{background:radial-gradient(ellipse at 12% 18%,#f7fbff 0,transparent 36%),ra
 <script>
 function openPhoto(src){const box=document.getElementById('lightbox');document.getElementById('lightboxImage').src=src;box.classList.add('open');document.body.style.overflow='hidden'}
 function closePhoto(){document.getElementById('lightbox').classList.remove('open');document.getElementById('lightboxImage').src='';document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+document.addEventListener('keydown',e=>{
+ const box=document.getElementById('lightbox');
+ if(e.key==='Escape'||e.key==='Backspace'||e.key==='BrowserBack'){
+  if(box.classList.contains('open')){e.preventDefault();closePhoto();return;}
+  if(currentPage>0){e.preventDefault();changePage(-1);return;}
+ }
+});
+
 function toggleReveal(btn){const panel=btn.nextElementSibling;panel.classList.toggle('open');btn.querySelector('span').textContent=panel.classList.contains('open')?'−':'＋'}
 function toggleDetail(card){card.classList.toggle('open');card.querySelector('.detail-hint').textContent=card.classList.contains('open')?'Toque para fechar':'Toque para descobrir'}
 function revealLetter(btn){const letter=document.getElementById('letterHidden');letter.classList.add('open');btn.hidden=true}
@@ -194,7 +205,22 @@ function openBook(){if(currentPage===0)changePage(1);const audio=document.getEle
 function setMusicState(playing){const button=document.getElementById('musicToggle');button.classList.toggle('playing',playing);button.setAttribute('aria-label',playing?'Pausar música':'Tocar música');button.title=playing?'Pausar música':'Tocar música';}
 function toggleMusic(){const audio=document.getElementById('backgroundMusic');if(audio.paused){audio.play().then(()=>setMusicState(true)).catch(()=>showToast('Não foi possível iniciar o áudio.'));}else{audio.pause();setMusicState(false);}}
 document.getElementById('backgroundMusic').addEventListener('ended',()=>setMusicState(false));
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')changePage(1);if(e.key==='ArrowLeft')changePage(-1)});
+document.addEventListener('keydown',e=>{
+ if(boxIsOpen())return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();changePage(1);return;}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();changePage(-1);return;}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  const page=bookPages[currentPage];
+  const items=[...page.querySelectorAll('button:not(:disabled),a[href],[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length>0);
+  if(!items.length)return;
+  e.preventDefault();
+  const index=items.indexOf(document.activeElement);
+  const step=e.key==='ArrowDown'?1:-1;
+  items[(index+step+items.length)%items.length].focus();
+ }
+});
+function boxIsOpen(){return document.getElementById('lightbox').classList.contains('open');}
+
 renderPage();
 
 /* Lírios flutuando pela página */
