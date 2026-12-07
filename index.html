@@ -18,8 +18,12 @@
 .lightbox-close{position:absolute;right:22px;top:18px;border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}
 @media(max-width:640px){.book-moment{grid-template-columns:1fr;max-width:360px}.book-cover{min-height:185px}.section{padding:78px 19px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid .photo:last-child{grid-column:1/-1;aspect-ratio:16/9}.event{gap:12px}.event-card{padding:20px}.note{padding:30px 22px}.hero:after{width:340px;height:340px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.site-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:5px;padding:6px;background:#ffffffd9;border:1px solid #dce8f1;border-radius:999px;box-shadow:0 8px 28px #31577712;backdrop-filter:blur(14px);max-width:calc(100vw - 24px)}.site-nav a{color:#71869b;text-decoration:none;font-size:11px;padding:9px 13px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}.site-nav a:hover,.site-nav a.active{background:#eaf3fb;color:#315777}.site-nav a:focus-visible,.primary:focus-visible,.reveal-btn:focus-visible,.book-cover:focus-visible,.photo:focus-visible{outline:2px solid #426d94;outline-offset:3px}
+@media(max-width:480px){.site-nav{top:auto;bottom:12px;width:max-content;max-width:calc(100vw - 20px);gap:1px}.site-nav a{font-size:10px;padding:9px 10px}.footer{padding-bottom:100px}}
 </style></head>
 <body class="grain"><div class="progress" id="progress"></div>
+<nav class="site-nav" aria-label="Navegação da página"><a href="#inicio" class="active">Início</a><a href="#historia">História</a><a href="#fotos">Fotos</a><a href="#carta">Carta</a></nav>
 <header class="hero" id="inicio"><div class="hero-inner">
 <svg class="lily" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 53c-2-10-1-18 2-26M34 35c-9-8-18-7-21-2 5 8 13 10 21 2ZM34 29c-2-12 3-21 9-23 5 8 2 17-9 23ZM33 37c8-8 17-9 22-4-4 9-13 11-22 4ZM31 27C22 18 21 9 26 4c8 5 10 13 5 23Z"/><path d="M15 55c8-5 17-5 26 0"/></svg>
 <div class="eyebrow">Uma história que começou em 2024</div><h1>Para o meu<br><em>Golfinho.</em></h1><p>Eu poderia tentar explicar tudo em poucas palavras. Mas algumas histórias merecem ser lembradas com calma, desde o começo.</p><button class="primary" onclick="document.querySelector('#historia').scrollIntoView({behavior:'smooth'})">Começar nossa história <span aria-hidden="true">↗</span></button></div><div class="scroll-note">Continue descendo · há mais para descobrir</div></header>
@@ -78,5 +82,9 @@ function toggleBook(){const panel=document.getElementById('bookOpen');const cove
 function previewPhoto(input){const file=input.files&&input.files[0];if(!file)return;const label=input.closest('.photo');let img=label.querySelector('img');if(!img){img=document.createElement('img');label.appendChild(img)}const url=URL.createObjectURL(file);img.src=url;label.querySelector('span').style.display='none'}
 let toastTimer;function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+const navLinks=[...document.querySelectorAll('.site-nav a')];
+const navSections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const navObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}})},{rootMargin:'-30% 0px -55% 0px'});
+navSections.forEach(section=>navObserver.observe(section));
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%'},{passive:true});
 </script></body></html>
